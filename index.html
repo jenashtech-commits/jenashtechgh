@@ -102,7 +102,8 @@ section{padding:82px 0}.section-head{display:flex;justify-content:space-between;
 // Optional Google Analytics 4 integration. Set window.JENASH_GA_ID to a valid G-XXXXXXXXXX ID before this script runs to enable measurement.
 const GA_ID=window.JENASH_GA_ID;
 if(GA_ID){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("js",new Date());window.gtag("config",GA_ID);const gaScript=document.createElement("script");gaScript.async=true;gaScript.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(GA_ID);document.head.appendChild(gaScript)}
-function trackEvent(name,params={}){if(typeof window.gtag==="function"&&GA_ID){window.gtag("event",name,params)}}\nconst WA_NUMBER="233543813320";
+function trackEvent(name,params={}){if(typeof window.gtag==="function"&&GA_ID){window.gtag("event",name,params)}}
+const WA_NUMBER="233543813320";
 const products=[
 {name:"HP EliteBook · Core i5",category:"Laptops",image:"img03.jpg",note:"Business laptop"},
 {name:"HP EliteBook · Core i7",category:"Laptops",image:"img04.jpg",note:"Performance laptop"},
