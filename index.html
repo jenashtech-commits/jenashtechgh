@@ -34,6 +34,36 @@ section{padding:82px 0}.section-head{display:flex;justify-content:space-between;
 @media(max-width:900px){.portfolio-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(3,1fr)}.services-grid{grid-template-columns:repeat(2,1fr)}.hero-grid{gap:15px}.contact-grid{gap:30px}}
 @media(max-width:640px){.portfolio-grid{grid-template-columns:1fr}.portfolio-card img{height:170px}.wrap{width:min(100% - 28px,1180px)}.nav{position:relative}.menu-button{display:inline-block}.navlinks{display:none;position:absolute;left:0;right:0;top:64px;background:#fff;padding:14px 20px 18px;border:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:4px}.navlinks.mobile-open{display:flex}.navlinks a{padding:10px 4px;border-bottom:1px solid #f0f2f6}.navlinks a:last-child{border:0}.topline .wrap{justify-content:center;text-align:center}.nav{height:65px}.brand{font-size:15px}.brand img{width:38px;height:38px}.navlinks{display:none}.menu-button{display:inline-block}.hero-grid{grid-template-columns:1fr;padding-top:42px;padding-bottom:45px;gap:10px}.hero-visual{min-height:220px;grid-row:1}.hero-visual img{max-height:240px;max-width:300px}.hero-tag{left:0;bottom:0}.hero h1{font-size:43px}.hero p{font-size:15px}.trust-grid{grid-template-columns:1fr;gap:10px;padding:15px 0}.trust-item{justify-content:flex-start;border:0;padding:3px 8px}.trust-icon{width:30px;height:30px}section{padding:58px 0}.section-head{display:block}.services-grid{grid-template-columns:1fr 1fr;gap:10px}.service{padding:10px;min-height:0}.service-photo{height:112px;margin-bottom:12px}.service h3{font-size:14px}.service p{font-size:12px}.service-icon{width:37px;height:37px;margin-bottom:12px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-photo{height:155px;padding:8px}.product-info{padding:11px}.product h3{font-size:12px;min-height:36px}.product-note{font-size:10px}.product-bottom{align-items:flex-start;flex-direction:column}.add-btn{width:100%}.search{width:100%;min-width:0}.shop-controls{align-items:stretch}.filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.filter{white-space:nowrap}.cta-grid{display:block}.cta .btn{margin-top:20px}.contact-grid{grid-template-columns:1fr;gap:30px}.contact-copy h2{font-size:31px}.contact-form{padding:19px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}}
 @media(max-width:380px){.services-grid{grid-template-columns:1fr}.product-grid{grid-template-columns:1fr 1fr}.product-photo{height:135px}.cart-button{padding:9px 10px}}
+
+/* Product card clarity and responsive actions */
+.product{min-width:0;height:100%}
+.product-photo{height:220px;min-height:220px;flex:0 0 220px;overflow:hidden;background:#f7f9fc}
+.product-photo img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;mix-blend-mode:normal}
+.product-info{position:relative;z-index:1;min-width:0;background:#fff;gap:0}
+.product h3{min-height:0;line-height:1.35;overflow-wrap:anywhere}
+.product-note{line-height:1.45;min-height:32px;margin:6px 0 14px}
+.product-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid #edf0f5}
+.product-actions{display:flex;align-items:center;gap:7px;min-width:0}
+.detail-btn,.product-actions .add-btn{min-height:40px;white-space:nowrap}
+.product-actions .add-btn{width:auto;padding:9px 12px}
+.price-note{line-height:1.35}
+@media(max-width:1100px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.product-photo{height:185px;min-height:185px;flex-basis:185px}
+.product-info{padding:12px}
+.product-bottom{grid-template-columns:1fr;gap:9px}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.detail-btn,.product-actions .add-btn{width:100%;min-width:0;padding:10px 6px;font-size:11px}
+.price-note{font-size:11px}
+}
+@media(max-width:380px){
+.product-photo{height:160px;min-height:160px;flex-basis:160px}
+.product-info{padding:10px}
+.product-actions{gap:6px}
+.detail-btn,.product-actions .add-btn{font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -83,7 +113,7 @@ const products=[
 ];
 let activeFilter="All",cart={};try{cart=JSON.parse(localStorage.getItem("jenashtech-cart")||"{}")}catch(e){cart={}}
 const grid=document.getElementById("productGrid"),cartPanel=document.getElementById("cartPanel"),overlay=document.getElementById("overlay"),navLinks=document.getElementById("navLinks"),menuButton=document.getElementById("menuButton");
-function renderProducts(){const q=document.getElementById("search").value.trim().toLowerCase();const list=products.map((p,i)=>({...p,id:i})).filter(p=>(activeFilter==="All"||p.category===activeFilter)&&(p.name+" "+p.note).toLowerCase().includes(q));grid.innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-photo"><span class="product-category">${p.category==="Kids"?"Kids & learning":p.category}</span><img src="images/${p.image}" alt="${p.name}" loading="lazy"></div><div class="product-info"><h3>${p.name}</h3><div class="product-note">${p.note}</div><div class="product-bottom"><span class="price-note">Request current price</span><button class="detail-btn" data-details="${p.id}">Details</button><button class="add-btn" data-add="${p.id}">Add +</button></div></div></article>`).join(""):'<div class="empty">No devices match your search. Try another name or category.</div>'}
+function renderProducts(){const q=document.getElementById("search").value.trim().toLowerCase();const list=products.map((p,i)=>({...p,id:i})).filter(p=>(activeFilter==="All"||p.category===activeFilter)&&(p.name+" "+p.note).toLowerCase().includes(q));grid.innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-photo"><span class="product-category">${p.category==="Kids"?"Kids & learning":p.category}</span><img src="images/${p.image}" alt="${p.name}" loading="lazy"></div><div class="product-info"><h3>${p.name}</h3><div class="product-note">${p.note}</div><div class="product-bottom"><span class="price-note">Request current price</span><div class="product-actions"><button class="detail-btn" data-details="${p.id}">Details</button><button class="add-btn" data-add="${p.id}">Add to basket +</button></div></div></div></article>`).join(""):'<div class="empty">No devices match your search. Try another name or category.</div>'}
 function openCart(){cartPanel.classList.add("open");overlay.classList.add("open");document.body.style.overflow="hidden"}
 function closeCart(){cartPanel.classList.remove("open");overlay.classList.remove("open");document.body.style.overflow=""}
 function renderCart(){const entries=Object.entries(cart).filter(([,qty])=>qty>0);const count=entries.reduce((s,[,q])=>s+q,0);document.getElementById("cartCount").textContent=count;document.getElementById("basketItems").textContent=count?"· "+count+" item"+(count===1?"":"s"):"";document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,qty])=>{const p=products[Number(id)];return `<div class="cart-row"><img src="images/${p.image}" alt=""><div><strong>${p.name}</strong><small>Price to be confirmed</small><div class="qty"><button data-qty="${id}" data-delta="-1" aria-label="Decrease quantity">−</button><b>${qty}</b><button data-qty="${id}" data-delta="1" aria-label="Increase quantity">+</button></div></div><button class="remove" data-remove="${id}">Remove</button></div>`}).join(""):'<div class="empty">Your basket is empty. Add a device to get started.</div>';document.getElementById("whatsappOrder").disabled=!entries.length;document.getElementById("whatsappOrder").style.opacity=entries.length?"1":".5"}
